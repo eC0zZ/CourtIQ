@@ -54,6 +54,7 @@ CourtIQ to aplikacja internetowa służąca do przeglądania statystyk zawodnik�
 
 ## Struktura projektu
 
+```text
 courtiq/
 │
 ├── public/
@@ -140,6 +141,7 @@ courtiq/
 ├── README.md
 ├── supabase.sql
 └── vite.config.js
+```
 
 ## Instalacja i uruchomienie
 
@@ -150,12 +152,16 @@ courtiq/
 
 ### 1. Sklonowanie repozytorium
 
+```bash
 git clone https://github.com/USERNAME/CourtIQ.git
 cd CourtIQ
+```
 
 ### 2. Instalacja zależności
 
+```bash
 npm install
+```
 
 ### 3. Konfiguracja zmiennych środowiskowych
 
@@ -163,8 +169,10 @@ Utwórz plik `.env` w głównym katalogu projektu na podstawie `.env.example`.
 
 Uzupełnij wymagane dane dostępowe do Supabase:
 
+```env
 VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
 Nie udostępniaj pliku `.env` ani nie umieszczaj go w repozytorium GitHub.
 
@@ -177,11 +185,15 @@ Nie udostępniaj pliku `.env` ani nie umieszczaj go w repozytorium GitHub.
 
 ### 5. Uruchomienie aplikacji
 
+```bash
 npm run dev
+```
 
 Aplikacja będzie dostępna pod adresem wyświetlonym w terminalu, domyślnie:
 
+```text
 http://localhost:5173
+```
 
 ## Dostępne skrypty
 
