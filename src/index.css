@@ -1,0 +1,75 @@
+
+@import "tailwindcss";
+
+@theme {
+  --color-court: #101114;
+  --color-panel: #1b1d23;
+  --color-panel-hover: #252830;
+
+  --color-accent: #f5a623;
+  --color-muted: #92949e;
+
+  --font-display: "Inter", sans-serif;
+
+  --radius-card: 12px;
+}
+
+/* Global layout */
+html {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+  background-color: #111318;
+  color: #e5e7eb;
+  font-family: "Inter", sans-serif;
+}
+
+/* Dark scrollbar - Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #454b57 #15181e;
+}
+
+/* Dark scrollbar - Chrome, Edge, Safari */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #15181e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #454b57;
+  border-radius: 10px;
+  border: 1px solid #15181e;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #626b79;
+}
+
+*::-webkit-scrollbar-corner {
+  background: #15181e;
+}
+
+/* Prevent oversized media from breaking layouts */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Consistent focus visibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
