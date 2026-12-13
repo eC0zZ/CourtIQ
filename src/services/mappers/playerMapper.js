@@ -168,7 +168,6 @@ export function mapPlayerGameLog(gameLog) {
     });
   });
 
-  // Sortowanie od najnowszego meczu
   return games.sort(
     (a, b) => new Date(b.date) - new Date(a.date)
   );
