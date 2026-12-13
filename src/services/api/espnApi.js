@@ -5,9 +5,8 @@ const ESPN_BASE_URL =
 const ESPN_PLAYER_URL =
   'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba';
 
-/**
- * Uniwersalna funkcja do wykonywania zapytań GET do ESPN.
- */
+// Uniwersalna funkcja do wykonywania zapytań GET do ESPN.
+
 async function fetchFromESPN(url) {
   const response = await fetch(url);
 
@@ -20,10 +19,9 @@ async function fetchFromESPN(url) {
   return response.json();
 }
 
-/**
- * Pobiera wyniki i terminarz meczów NBA.
- * date – opcjonalna data w formacie YYYYMMDD.
- */
+//Pobiera wyniki i terminarz meczów NBA.
+//date – opcjonalna data w formacie YYYYMMDD.
+
 export async function getScoreboard(date) {
   let url = `${ESPN_BASE_URL}/scoreboard`;
 
@@ -34,9 +32,7 @@ export async function getScoreboard(date) {
   return fetchFromESPN(url);
 }
 
-/**
- * Pobiera listę drużyn NBA.
- */
+//Pobiera listę drużyn NBA.
 
 export async function getTeams() {
   const data = await getScoreboard();
@@ -62,10 +58,10 @@ export async function getTeams() {
 }
 
 
-/**
- * Pobiera skład wybranej drużyny.
- * teamId – identyfikator lub skrót drużyny, np. "lal".
- */
+
+//Pobiera skład wybranej drużyny.
+//teamId – identyfikator lub skrót drużyny, np. "lal".
+
 export async function getTeamRoster(teamId) {
   const url =
     `${ESPN_BASE_URL}/teams/${encodeURIComponent(teamId)}/roster`;
@@ -73,10 +69,10 @@ export async function getTeamRoster(teamId) {
   return fetchFromESPN(url);
 }
 
-/**
- * Pobiera podstawowe informacje o zawodniku.
- * playerId – identyfikator zawodnika ESPN.
- */
+
+//Pobiera podstawowe informacje o zawodniku.
+//playerId – identyfikator zawodnika ESPN.
+
 export async function getPlayerOverview(playerId) {
   const url =
     `${ESPN_PLAYER_URL}/athletes/${encodeURIComponent(playerId)}/overview`;
@@ -84,9 +80,9 @@ export async function getPlayerOverview(playerId) {
   return fetchFromESPN(url);
 }
 
-/**
- * Pobiera statystyki sezonowe zawodnika.
- */
+
+//Pobiera statystyki sezonowe zawodnika.
+
 export async function getPlayerStats(playerId) {
   const url =
     `${ESPN_PLAYER_URL}/athletes/${encodeURIComponent(playerId)}/stats`;
@@ -94,9 +90,9 @@ export async function getPlayerStats(playerId) {
   return fetchFromESPN(url);
 }
 
-/**
- * Pobiera historię meczów zawodnika.
- */
+
+//Pobiera historię meczów zawodnika.
+
 export async function getPlayerGameLog(playerId) {
   const url =
     `${ESPN_PLAYER_URL}/athletes/${encodeURIComponent(playerId)}/gamelog`;
@@ -123,11 +119,11 @@ export async function getPlayerFromRoster(teamId, playerId) {
 }
 
 
-/**
- * Pobiera liderów NBA w wybranej kategorii statystycznej.
- * stat – points, rebounds lub assists.
- * limit – liczba zawodników w rankingu.
- */
+
+//Pobiera liderów NBA w wybranej kategorii statystycznej.
+//stat – points, rebounds lub assists.
+//limit – liczba zawodników w rankingu.
+
 export async function getLeagueLeaders(stat, limit = 5) {
   const configurations = {
     points: {
@@ -208,10 +204,9 @@ export async function getLeagueLeaders(stat, limit = 5) {
     .filter((player) => player.id && Number.isFinite(player.value));
 }
 
-/**
- * Pobiera statystyki sezonowe wszystkich zawodników NBA.
- * Dane pobierane są stronami, aby uniknąć limitu wyników API.
- */
+//Pobiera statystyki sezonowe wszystkich zawodników NBA.
+//Dane pobierane są stronami, aby uniknąć limitu wyników API.
+
 export async function getAllPlayerStats() {
   const limit = 100;
 
