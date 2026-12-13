@@ -1,4 +1,3 @@
-
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
@@ -8,8 +7,6 @@ export const supabase = createClient(
   supabaseUrl,
   supabaseKey
 );
-
-// Save a player comparison
 
 export async function saveComparison(player1, player2) {
   if (!player1 || !player2) {
@@ -38,8 +35,6 @@ export async function saveComparison(player1, player2) {
   return data;
 }
 
-
-// Get saved comparisons
 export async function getComparisons() {
   const { data, error } = await supabase
     .from('comparisons')
@@ -53,7 +48,6 @@ export async function getComparisons() {
   return data;
 }
 
-// Delete a comparison
 export async function deleteComparison(id) {
   const { error } = await supabase
     .from('comparisons')
