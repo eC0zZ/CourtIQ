@@ -14,7 +14,6 @@
   --radius-card: 12px;
 }
 
-/* Global layout */
 html {
   min-width: 320px;
   overflow-x: clip;
@@ -29,13 +28,11 @@ body {
   font-family: "Inter", sans-serif;
 }
 
-/* Dark scrollbar - Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: #454b57 #15181e;
 }
 
-/* Dark scrollbar - Chrome, Edge, Safari */
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -60,14 +57,12 @@ body {
   background: #15181e;
 }
 
-/* Prevent oversized media from breaking layouts */
 img,
 svg,
 video {
   max-width: 100%;
 }
 
-/* Consistent focus visibility */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid #f97316;
